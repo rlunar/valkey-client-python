@@ -184,7 +184,7 @@ class TestConditionalStringCommandsUnit:
     @pytest.mark.parametrize("conditions", [{}, {"ifeq": "a", "ifne": "b"}])
     async def test_delex_requires_exactly_one_condition(self, client, conditions):
         c, execute_command = client
-        with pytest.raises(exceptions.DataError, match="Exactly one"):
+        with pytest.raises(exceptions.DataError, match="requires exactly one"):
             await c.delex("k", **conditions)
         execute_command.assert_not_called()
 
